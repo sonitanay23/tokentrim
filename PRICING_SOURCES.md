@@ -44,7 +44,8 @@ Every price used by the cost engine (`src/lib/pricing/models.ts`). All prices ar
 
 ## Assumptions and gaps
 - **DeepSeek peak vs off-peak:** the engine uses peak prices so savings are never overstated.
-- **Gemini cache storage:** the hourly storage fee is ignored for now. For a busy workload it is small next to per-request savings, but this still needs checking (Day 2).
-- **Anthropic batch + caching stacking:** assumed to stack. Still to verify on the batch docs page (Day 2).
+- **Gemini cache storage:** the hourly storage fee is ignored. For a busy workload it is small next to per-request savings; for a low-traffic workload caching savings may be slightly overstated.
+- **Anthropic batch + caching stacking:** confirmed on the batch docs page that the two discounts stack, but cache hits inside a batch are best-effort (https://platform.claude.com/docs/en/build-with-claude/batch-processing, checked 2026-12-19). The engine applies both.
 - **Groq Llama models:** Groq lists Llama 3.1 8B and 3.3 70B as "contact sales" with no public price, so they are excluded and gpt-oss is used instead.
 - **DeepSeek and Groq** publish only two text models each, so they have a flagship and a small model but no mid tier.
+- **Cache misses:** the engine assumes 5% of cached-prefix reads miss and pay the write price (`CACHE_MISS_RATE` in `src/lib/engine/assumptions.ts`).
