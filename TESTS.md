@@ -33,6 +33,20 @@ CI runs the same command, plus lint and type-check, on every push to `main` (`.g
 | has positive prices, cheaper cache reads, a source URL and a date | Basic sanity on every price, and every price traces to a source. |
 | looks models up by id | `getModel` returns the right model, and `undefined` for unknown ids. |
 
-## Still to add
+## LLM intake validation (`src/lib/intake/parse.test.ts`)
 
-- At least 2 tests on validating LLM output for the plain-English intake (Day 4).
+| Test | What it covers |
+|---|---|
+| accepts a valid answer and keeps the inferred fields | A well-formed answer becomes workload lines with ids, and the "guessed" fields survive. |
+| rejects text that isn't JSON | A chatty non-JSON reply fails cleanly with a message, so the form falls back to manual. |
+| strips ```json fences that some models add | Fenced JSON is still accepted. |
+| drops a line with a made-up model or impossible numbers, keeps the rest | A model id not in our price table, or a share of 70 instead of 0.7, drops that line only and counts it. |
+| fails with the model's note when nothing usable came back | An empty answer shows the model's explanation instead of an empty form. |
+| rejects an answer with the wrong shape | JSON with the wrong top-level keys is rejected. |
+
+## Abuse protection (`src/lib/intake/guard.test.ts`)
+
+| Test | What it covers |
+|---|---|
+| rate limits each IP separately and frees up after the window | 5 requests per 10 minutes per IP (tested with a smaller limit). |
+| stops LLM calls once the daily budget is used, and resets the next UTC day | The daily spend cap blocks calls that could go over budget. |

@@ -5,6 +5,7 @@ import { analyseWorkload } from "@/lib/engine/engine";
 import { workloadSchema } from "@/lib/engine/schema";
 import type { WorkloadLine } from "@/lib/engine/types";
 import { EXAMPLE_LINES, loadWorkload, newLineId, saveWorkload } from "@/lib/storage";
+import { Intake } from "./Intake";
 import { LineEditor } from "./LineEditor";
 import { ReportView } from "./ReportView";
 
@@ -23,6 +24,8 @@ const blankLine = (): WorkloadLine => ({
 export function Estimator() {
   const [lines, setLines] = useState<WorkloadLine[]>(EXAMPLE_LINES);
   const [loaded, setLoaded] = useState(false);
+  // After the AI fills the form, the user reviews it before we calculate anything.
+  const [review, setReview] = useState<string | null>(null);
 
   // Restore the saved workload after mount (localStorage only exists in the browser).
   useEffect(() => {
@@ -45,10 +48,11 @@ export function Estimator() {
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <section aria-labelledby="workload-heading" className="space-y-4">
+        <Intake onFilled={(ls, msg) => { setLines(ls); setReview(msg); }} />
         <div className="flex items-baseline justify-between gap-3">
           <h2 id="workload-heading" className="text-2xl font-bold text-zinc-900">Your workload</h2>
           <a href="#results-heading" className="text-sm font-medium text-emerald-700 hover:underline lg:hidden">See savings ↓</a>
-          <button type="button" onClick={() => setLines(EXAMPLE_LINES)} className="text-sm font-medium text-emerald-700 hover:underline">
+          <button type="button" onClick={() => { setLines(EXAMPLE_LINES); setReview(null); }} className="text-sm font-medium text-emerald-700 hover:underline">
             Reset to example
           </button>
         </div>
@@ -65,7 +69,16 @@ export function Estimator() {
       </section>
 
       <div>
-        {report ? (
+        {review ? (
+          <div role="status" className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-zinc-200">
+            <h2 className="text-2xl font-bold text-zinc-900">Check before we calculate</h2>
+            <p className="mt-2 text-zinc-700">{review}</p>
+            <button type="button" onClick={() => setReview(null)} disabled={!report}
+              className="mt-4 rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-800 disabled:opacity-50">
+              Looks right, calculate my savings
+            </button>
+          </div>
+        ) : report ? (
           <ReportView report={report} />
         ) : (
           <p role="alert" className="rounded-2xl bg-red-50 p-5 text-red-800">
