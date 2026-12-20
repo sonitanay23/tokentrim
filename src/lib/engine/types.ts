@@ -25,7 +25,19 @@ export interface WorkloadLine {
   cachedPrefixShare: number;
   /** 0..1 share of requests that can wait up to 24 hours. */
   batchableShare: number;
+  /** Fields the AI intake guessed rather than read from the user's description. Cleared as the user edits them. */
+  inferred?: InferableField[];
 }
+
+export type InferableField =
+  | "modelId"
+  | "requestsPerMonth"
+  | "inputTokens"
+  | "outputTokens"
+  | "task"
+  | "quality"
+  | "cachedPrefixShare"
+  | "batchableShare";
 
 export type Lever = "downgrade" | "routing" | "caching" | "batch" | "committed";
 
