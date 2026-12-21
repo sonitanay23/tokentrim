@@ -8,6 +8,7 @@ import { EXAMPLE_LINES, loadWorkload, newLineId, saveWorkload } from "@/lib/stor
 import { Intake } from "./Intake";
 import { LineEditor } from "./LineEditor";
 import { ReportView } from "./ReportView";
+import { ShareButton } from "./ShareButton";
 
 const blankLine = (): WorkloadLine => ({
   id: newLineId(),
@@ -78,8 +79,11 @@ export function Estimator() {
               Looks right, calculate my savings
             </button>
           </div>
-        ) : report ? (
-          <ReportView report={report} />
+        ) : report && valid.success ? (
+          <div className="space-y-6">
+            <ReportView report={report} />
+            <ShareButton lines={valid.data} />
+          </div>
         ) : (
           <p role="alert" className="rounded-2xl bg-red-50 p-5 text-red-800">
             Some values are out of range. Check the highlighted workload and try again.

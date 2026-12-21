@@ -44,6 +44,13 @@ CI runs the same command, plus lint and type-check, on every push to `main` (`.g
 | fails with the model's note when nothing usable came back | An empty answer shows the model's explanation instead of an empty form. |
 | rejects an answer with the wrong shape | JSON with the wrong top-level keys is rejected. |
 
+## Share links (`src/lib/share.test.ts`)
+
+| Test | What it covers |
+|---|---|
+| round-trips a workload and drops free-text labels | A shared link rebuilds the same workload, and labels (which might contain a company name) are never included. |
+| rejects a tampered or broken link | Garbage, or a link edited to use a model we don't price, shows a 404 instead of a wrong report. |
+
 ## Abuse protection (`src/lib/intake/guard.test.ts`)
 
 | Test | What it covers |
