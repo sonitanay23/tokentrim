@@ -51,9 +51,9 @@ export function Estimator() {
       <section aria-labelledby="workload-heading" className="space-y-4">
         <Intake onFilled={(ls, msg) => { setLines(ls); setReview(msg); }} />
         <div className="flex items-baseline justify-between gap-3">
-          <h2 id="workload-heading" className="text-2xl font-bold text-zinc-900">Your workload</h2>
-          <a href="#results-heading" className="text-sm font-medium text-emerald-700 hover:underline lg:hidden">See savings ↓</a>
-          <button type="button" onClick={() => { setLines(EXAMPLE_LINES); setReview(null); }} className="text-sm font-medium text-emerald-700 hover:underline">
+          <h2 id="workload-heading" className="text-2xl font-bold text-zinc-50">Your workload</h2>
+          <a href="#results-heading" className="text-sm font-medium text-cyan-300 hover:underline lg:hidden">See savings ↓</a>
+          <button type="button" onClick={() => { setLines(EXAMPLE_LINES); setReview(null); }} className="text-sm font-medium text-cyan-300 hover:underline">
             Reset to example
           </button>
         </div>
@@ -63,7 +63,7 @@ export function Estimator() {
         ))}
         {lines.length < 10 && (
           <button type="button" onClick={() => setLines((ls) => [...ls, blankLine()])}
-            className="w-full rounded-2xl border-2 border-dashed border-zinc-300 px-4 py-3 font-medium text-zinc-700 hover:border-emerald-600 hover:text-emerald-700">
+            className="w-full rounded-2xl border-2 border-dashed border-zinc-700 px-4 py-3 font-medium text-zinc-300 hover:border-cyan-400 hover:text-cyan-300">
             + Add another workload
           </button>
         )}
@@ -71,11 +71,11 @@ export function Estimator() {
 
       <div>
         {review ? (
-          <div role="status" className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-zinc-200">
-            <h2 className="text-2xl font-bold text-zinc-900">Check before we calculate</h2>
-            <p className="mt-2 text-zinc-700">{review}</p>
+          <div role="status" className="rounded-2xl bg-zinc-900 p-5 shadow-sm ring-1 ring-zinc-800">
+            <h2 className="text-2xl font-bold text-zinc-50">Check before we calculate</h2>
+            <p className="mt-2 text-zinc-300">{review}</p>
             <button type="button" onClick={() => setReview(null)} disabled={!report}
-              className="mt-4 rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-800 disabled:opacity-50">
+              className="mt-4 rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-zinc-950 hover:bg-cyan-300 disabled:opacity-50">
               Looks right, calculate my savings
             </button>
           </div>
@@ -85,7 +85,7 @@ export function Estimator() {
             <ShareButton lines={valid.data} />
           </div>
         ) : (
-          <p role="alert" className="rounded-2xl bg-red-50 p-5 text-red-800">
+          <p role="alert" className="rounded-2xl bg-red-500/10 p-5 text-red-300">
             Some values are out of range. Check the highlighted workload and try again.
           </p>
         )}

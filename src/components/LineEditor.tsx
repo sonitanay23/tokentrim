@@ -16,8 +16,8 @@ interface Props {
   onRemove: () => void;
 }
 
-const field = "mt-1 block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-base text-zinc-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30";
-const label = "block text-sm font-medium text-zinc-700";
+const field = "mt-1 block w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base text-zinc-50 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30";
+const label = "block text-sm font-medium text-zinc-300";
 
 /** Whole number from an input, clamped at 0. Empty input counts as 0. */
 const toInt = (v: string) => Math.max(0, Math.round(Number(v) || 0));
@@ -35,11 +35,11 @@ export function LineEditor({ line, index, canRemove, onChange, onRemove }: Props
   const id = (name: string) => `${line.id}-${name}`;
 
   return (
-    <fieldset className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+    <fieldset className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 shadow-sm">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <legend className="text-lg font-semibold text-zinc-900">Workload {index + 1}</legend>
+        <legend className="text-lg font-semibold text-zinc-50">Workload {index + 1}</legend>
         {canRemove && (
-          <button type="button" onClick={onRemove} className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-100">
+          <button type="button" onClick={onRemove} className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-400 hover:bg-zinc-800">
             Remove
           </button>
         )}
@@ -102,7 +102,7 @@ export function LineEditor({ line, index, canRemove, onChange, onRemove }: Props
           <input id={id("prefix")} className={field} type="number" inputMode="numeric" min={0} max={100}
             aria-describedby={id("prefix-help")}
             value={Math.round(line.cachedPrefixShare * 100)} onChange={(e) => set("cachedPrefixShare", toShare(e.target.value))} />
-          <p id={id("prefix-help")} className="mt-1 text-xs text-zinc-500">System prompt or shared context sent every time.</p>
+          <p id={id("prefix-help")} className="mt-1 text-xs text-zinc-400">System prompt or shared context sent every time.</p>
         </div>
 
         <div>
@@ -110,7 +110,7 @@ export function LineEditor({ line, index, canRemove, onChange, onRemove }: Props
           <input id={id("batch")} className={field} type="number" inputMode="numeric" min={0} max={100}
             aria-describedby={id("batch-help")}
             value={Math.round(line.batchableShare * 100)} onChange={(e) => set("batchableShare", toShare(e.target.value))} />
-          <p id={id("batch-help")} className="mt-1 text-xs text-zinc-500">Nightly jobs, back-fills, anything not user-facing.</p>
+          <p id={id("batch-help")} className="mt-1 text-xs text-zinc-400">Nightly jobs, back-fills, anything not user-facing.</p>
         </div>
       </div>
     </fieldset>

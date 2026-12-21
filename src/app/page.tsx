@@ -1,21 +1,74 @@
+import Link from "next/link";
 import { Estimator } from "@/components/Estimator";
+
+const STEPS = [
+  { n: "1", title: "Describe your stack", body: "Pick your models and volumes, or just describe them in plain English and let us fill in the form." },
+  { n: "2", title: "See where the money goes", body: "Cheaper models that still meet your quality bar, plus the caching, batch and routing discounts you're missing." },
+  { n: "3", title: "Shrink the bill", body: "Get a line-by-line plan, a shareable report, and the exact monthly and yearly savings." },
+];
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6">
-      <header className="mb-10 max-w-3xl">
-        <p className="text-sm font-semibold text-emerald-700">TokenTrim · free LLM cost check</p>
-        <h1 className="mt-2 text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl">
-          Find out what your LLM bill should be.
-        </h1>
-        <p className="mt-4 text-lg text-zinc-700">
-          Tell us which models you run and how much. We&apos;ll show the cheaper models that still meet your quality bar, the caching and batch discounts you&apos;re missing, and exactly what it adds up to. No sign-up.
-        </p>
+    <>
+      <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-5 sm:px-6">
+        <Link href="/" className="text-xl font-extrabold tracking-tight text-white">
+          shrink<span className="bg-gradient-to-r from-violet-400 to-cyan-300 bg-clip-text text-transparent">ray</span>
+        </Link>
+        <a href="#calculator" className="rounded-full bg-cyan-400 px-4 py-2 text-sm font-bold text-zinc-950 hover:bg-cyan-300">
+          Shrink my bill
+        </a>
       </header>
-      <Estimator />
-      <footer className="mt-16 border-t border-zinc-200 pt-6 text-sm text-zinc-600">
-        Prices from each provider&apos;s official pricing page, checked December 2026. Estimates, not quotes.
+
+      <main className="flex-1">
+        <section className="relative overflow-hidden">
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-violet-600/25 blur-3xl" />
+          <div className="relative mx-auto max-w-4xl px-4 pb-16 pt-12 text-center sm:px-6 sm:pt-20">
+            <p className="inline-block rounded-full border border-zinc-700 px-3 py-1 text-sm text-zinc-300">
+              Free LLM cost check · no sign-up
+            </p>
+            <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-7xl">
+              Your LLM bill is too big.
+              <br />
+              <span className="bg-gradient-to-r from-violet-400 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
+                Let&apos;s shrink it.
+              </span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-zinc-300">
+              Most teams send every request to a frontier model and never use caching or batch pricing. Shrinkray shows you the cheaper models that still do the job, and exactly what you&apos;d save.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href="#calculator" className="rounded-xl bg-cyan-400 px-6 py-3 text-lg font-bold text-zinc-950 hover:bg-cyan-300">
+                Shrink my bill
+              </a>
+              <a href="#how" className="rounded-xl border border-zinc-700 px-6 py-3 text-lg font-semibold text-white hover:bg-zinc-900">
+                See how it works
+              </a>
+            </div>
+            <p className="mt-4 text-sm text-zinc-400">Prices from official provider pages · 18 models · 6 providers</p>
+          </div>
+        </section>
+
+        <section id="how" aria-labelledby="how-heading" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+          <h2 id="how-heading" className="sr-only">How it works</h2>
+          <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {STEPS.map((s) => (
+              <li key={s.n} className="rounded-2xl bg-zinc-900 p-6 ring-1 ring-zinc-800">
+                <span className="text-sm font-bold text-cyan-300">Step {s.n}</span>
+                <h3 className="mt-2 text-xl font-bold text-white">{s.title}</h3>
+                <p className="mt-2 text-zinc-300">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="calculator" className="mx-auto w-full max-w-7xl scroll-mt-6 px-4 pb-16 sm:px-6">
+          <Estimator />
+        </section>
+      </main>
+
+      <footer className="mx-auto w-full max-w-7xl border-t border-zinc-800 px-4 py-8 text-sm text-zinc-400 sm:px-6">
+        Shrinkray · prices from each provider&apos;s official pricing page, checked December 2026. Estimates, not quotes.
       </footer>
-    </main>
+    </>
   );
 }

@@ -43,35 +43,35 @@ export function Intake({ onFilled }: Props) {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-2xl bg-emerald-50 p-5 ring-1 ring-emerald-200">
-      <label htmlFor="intake" className="block text-lg font-semibold text-zinc-900">
+    <form onSubmit={submit} className="rounded-2xl bg-zinc-900 p-5 ring-1 ring-violet-500/40">
+      <label htmlFor="intake" className="block text-lg font-semibold text-zinc-50">
         Describe it in your own words
       </label>
-      <p id="intake-help" className="mt-1 text-sm text-zinc-700">
+      <p id="intake-help" className="mt-1 text-sm text-zinc-300">
         Don&apos;t know your token counts? Just tell us what you run. We&apos;ll fill in the form and mark anything we had to guess.
       </p>
       <textarea
         id="intake"
         aria-describedby="intake-help intake-count"
-        className="mt-3 block min-h-28 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-base text-zinc-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30"
+        className="mt-3 block min-h-28 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base text-zinc-50 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
         maxLength={MAX_INPUT_CHARS}
         placeholder={EXAMPLE}
         value={text}
         onChange={(e) => setText(e.target.value)}
       />
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-        <span id="intake-count" className="text-xs text-zinc-600">{text.length}/{MAX_INPUT_CHARS}</span>
+        <span id="intake-count" className="text-xs text-zinc-400">{text.length}/{MAX_INPUT_CHARS}</span>
         <div className="flex gap-2">
-          <button type="button" onClick={() => setText(EXAMPLE)} className="rounded-lg px-3 py-2 text-sm font-medium text-emerald-800 hover:bg-emerald-100">
+          <button type="button" onClick={() => setText(EXAMPLE)} className="rounded-lg px-3 py-2 text-sm font-medium text-cyan-300 hover:bg-zinc-800">
             Use example
           </button>
           <button type="submit" disabled={busy || !text.trim()}
-            className="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-800 disabled:opacity-50">
+            className="rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-zinc-950 hover:bg-cyan-300 disabled:opacity-50">
             {busy ? "Reading…" : "Fill the form for me"}
           </button>
         </div>
       </div>
-      {error && <p role="alert" className="mt-3 rounded-lg bg-white p-3 text-sm text-red-800 ring-1 ring-red-200">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-lg bg-red-500/10 p-3 text-sm text-red-300 ring-1 ring-red-500/30">{error}</p>}
     </form>
   );
 }

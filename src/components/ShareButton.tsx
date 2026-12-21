@@ -21,15 +21,15 @@ export function ShareButton({ lines }: { lines: WorkloadLine[] }) {
   }
 
   return (
-    <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-zinc-200">
-      <h3 className="text-lg font-semibold text-zinc-900">Share this report</h3>
-      <p className="mt-1 text-sm text-zinc-600">Shows models, volumes and savings only. Never your email or company.</p>
-      <button type="button" onClick={share} className="mt-3 rounded-lg bg-zinc-900 px-4 py-2 font-semibold text-white hover:bg-zinc-700">
+    <div className="rounded-2xl bg-zinc-900 p-5 shadow-sm ring-1 ring-zinc-800">
+      <h3 className="text-lg font-semibold text-zinc-50">Share this report</h3>
+      <p className="mt-1 text-sm text-zinc-400">Shows models, volumes and savings only. Never your email or company.</p>
+      <button type="button" onClick={share} className="mt-3 rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-zinc-950 hover:bg-cyan-300">
         {copied ? "Link copied" : "Get share link"}
       </button>
       {url && (
         <p className="mt-3 break-all text-sm">
-          <a href={url} className="text-emerald-700 underline" target="_blank" rel="noreferrer">{url}</a>
+          <a href={url} className="text-cyan-300 underline" target="_blank" rel="noreferrer">{url}</a>
         </p>
       )}
     </div>
