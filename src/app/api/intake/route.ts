@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getModel } from "@/lib/pricing/models";
+import { clientIp } from "@/lib/http";
 import { callGemini } from "@/lib/intake/gemini";
 import { DailySpendCap, RateLimiter } from "@/lib/intake/guard";
 import {
@@ -40,8 +41,7 @@ export async function POST(req: Request) {
   if (!text) return fail(400, "Describe your workload first.");
   if (text.length > MAX_INPUT_CHARS) return fail(413, `Please keep it under ${MAX_INPUT_CHARS} characters.`);
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (!limiter.allow(ip)) return fail(429, "Too many requests from you in the last few minutes.");
+  if (!limiter.allow(clientIp(req))) return fail(429, "Too many requests from you in the last few minutes.");
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return fail(503, "The AI helper is switched off right now.");

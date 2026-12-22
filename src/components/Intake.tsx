@@ -33,7 +33,7 @@ export function Intake({ onFilled }: Props) {
         return;
       }
       const dropped = data.dropped ? ` We skipped ${data.dropped} part${data.dropped > 1 ? "s" : ""} we couldn't read reliably.` : "";
-      onFilled(data.lines, `We filled in ${data.lines.length} workload${data.lines.length > 1 ? "s" : ""} from your description.${dropped} Check the values marked "guessed", then calculate.`);
+      onFilled(data.lines, `We filled in ${data.lines.length} workload${data.lines.length > 1 ? "s" : ""} from your description.${dropped}${data.notes ? ` ${data.notes.trim()}` : ""} Check the values marked "guessed", then calculate.`);
       setText("");
     } catch {
       setError("We couldn't reach the AI helper. You can still fill in the form by hand below.");
