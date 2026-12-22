@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shrinkray
 
-## Getting Started
+Shrinkray is a free tool that shows engineers and founders how much of their LLM API bill they could cut. You describe your workload (a form, or plain English), and it works out what you spend today, which cheaper models still meet your quality bar, and which caching, batch and routing discounts you're missing. It's also a lead-generation tool for Meterline, a fictional company that sells discounted LLM capacity.
 
-First, run the development server:
+**Live:** https://tokentrim-plum.vercel.app
 
-```bash
+## Screenshots and demo
+
+_Added on Day 6._
+
+## Quick start
+
+You need Node.js 22 or newer.
+
+```
+git clone https://github.com/sonitanay23/tokentrim.git
+cd tokentrim
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The calculator, results and share links work with no keys at all. Keys only switch on the extras:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Needed for | If it's missing |
+|---|---|---|
+| `GEMINI_API_KEY` | Plain-English intake | The form still works by hand |
+| `GEMINI_MODEL` | Optional: a different intake model | Uses `gemini-3.1-flash-lite` |
+| `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | Saving leads | The form says saving is off; share links still work |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Emailing the report | The lead is saved and the user is told no email was sent |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To set up the database, run `supabase/schema.sql` once in the Supabase SQL editor.
 
-## Learn More
+Checks (the same ones CI runs): `npm run lint`, `npm run typecheck`, `npm test`.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Import the repo in Vercel. No build settings need changing.
+2. Add the environment variables above under Settings → Environment Variables.
+3. Redeploy so they take effect. After that, every push to `main` deploys.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Decisions
 
-## Deploy on Vercel
+1. **AI fills in the form; plain code does the maths.** The LLM only turns a description into form fields, and the user checks them before anything is calculated. An LLM doing the sums would be faster to build, but nobody should trust a savings figure they can't trace.
+2. **The report lives in its own link, not in the database.** The workload is packed into the URL, so sharing is instant, costs nothing and can't leak an email or company name. The cost is a long URL, and a shared report can't be deleted or changed later. It also recalculates at today's prices, so an old link can show a different number.
+3. **Discounts are applied one after another, starting with the model change.** This gives a smaller number than adding up each discount separately, but it's the real one: caching savings on a model you're about to drop don't exist.
+4. **Rate limits and the spend cap live in server memory, not Redis.** That's one less service to run, but each server instance counts separately and forgets on restart. I set the daily cap at $1 instead of the allowed $5 to leave room for that.
+5. **A lead is saved before its email is sent.** If the email fails, the lead is kept and the user is told the truth. Sending first, or treating both as one step, would lose leads whenever the email provider has a bad minute.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## More
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[ARCHITECTURE.md](ARCHITECTURE.md) · [MODEL_TIERS.md](MODEL_TIERS.md) · [PRICING_SOURCES.md](PRICING_SOURCES.md) · [PROMPTS.md](PROMPTS.md) · [TESTS.md](TESTS.md) · [BUILD_LOG.md](BUILD_LOG.md)
