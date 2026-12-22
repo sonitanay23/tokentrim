@@ -37,7 +37,7 @@ function Headline({ report }: { report: Report }) {
   );
 }
 
-function NextStep({ report }: { report: Report }) {
+function NextStep({ report, leadHref }: { report: Report; leadHref: string }) {
   if (report.alreadyEfficient) {
     return (
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5">
@@ -45,9 +45,9 @@ function NextStep({ report }: { report: Report }) {
         <p className="mt-1 text-zinc-300">
           We found less than $50 a month to save, so we won&apos;t pretend otherwise. Prices drop often; we can tell you when they do for your stack.
         </p>
-        <button type="button" disabled className="mt-3 rounded-lg bg-zinc-900 px-4 py-2 font-medium text-white opacity-60">
-          Tell me when prices drop (coming soon)
-        </button>
+        <a href={leadHref} className="mt-3 inline-block rounded-lg border border-zinc-600 px-4 py-2 font-medium text-white hover:bg-zinc-800">
+          Tell me when prices drop
+        </a>
       </div>
     );
   }
@@ -58,9 +58,9 @@ function NextStep({ report }: { report: Report }) {
         <p className="mt-1 text-zinc-100">
           Meterline&apos;s committed capacity and routing gateway can capture most of it without you rebuilding anything. Book a 20-minute call and we&apos;ll walk through your numbers.
         </p>
-        <button type="button" disabled className="mt-3 rounded-lg bg-amber-500 px-4 py-2 font-semibold text-zinc-50 opacity-60">
-          Book a call with Meterline (coming soon)
-        </button>
+        <a href={leadHref} className="mt-3 inline-block rounded-lg bg-amber-400 px-4 py-2 font-semibold text-zinc-950 hover:bg-amber-300">
+          Book a call with Meterline
+        </a>
       </div>
     );
   }
@@ -118,12 +118,13 @@ function LineCard({ r }: { r: LineResult }) {
   );
 }
 
-export function ReportView({ report }: { report: Report }) {
+/** `leadHref` is where the call and price-alert buttons go: the form below, or the calculator on shared pages. */
+export function ReportView({ report, leadHref = "#save-report" }: { report: Report; leadHref?: string }) {
   return (
     <section aria-labelledby="results-heading" className="space-y-6">
       <h2 id="results-heading" className="text-2xl font-bold text-zinc-50">Your savings</h2>
       <Headline report={report} />
-      <NextStep report={report} />
+      <NextStep report={report} leadHref={leadHref} />
       <div className="rounded-2xl bg-zinc-900 p-5 shadow-sm ring-1 ring-zinc-800">
         <h3 className="mb-4 text-lg font-semibold text-zinc-50">Where the savings come from</h3>
         <LeverChart byLever={report.byLever} />

@@ -6,6 +6,7 @@ import { workloadSchema } from "@/lib/engine/schema";
 import type { WorkloadLine } from "@/lib/engine/types";
 import { EXAMPLE_LINES, loadWorkload, newLineId, saveWorkload } from "@/lib/storage";
 import { Intake } from "./Intake";
+import { LeadForm } from "./LeadForm";
 import { LineEditor } from "./LineEditor";
 import { ReportView } from "./ReportView";
 import { ShareButton } from "./ShareButton";
@@ -82,6 +83,7 @@ export function Estimator() {
         ) : report && valid.success ? (
           <div className="space-y-6">
             <ReportView report={report} />
+            <LeadForm lines={valid.data} report={report} />
             <ShareButton lines={valid.data} />
           </div>
         ) : (

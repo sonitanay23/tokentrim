@@ -36,7 +36,7 @@ export default async function SharedReport({ params }: Props) {
         Someone shared their LLM cost check. Names and contact details are never included in shared reports.
       </p>
       <div className="mt-6">
-        <ReportView report={report} />
+        <ReportView report={report} leadHref="/#calculator" />
       </div>
       <div className="mt-10 rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-500 p-6 text-white">
         <h2 className="text-2xl font-bold">What could your LLM bill be?</h2>

@@ -57,3 +57,17 @@ CI runs the same command, plus lint and type-check, on every push to `main` (`.g
 |---|---|
 | rate limits each IP separately and frees up after the window | 5 requests per 10 minutes per IP (tested with a smaller limit). |
 | stops LLM calls once the daily budget is used, and resets the next UTC day | The daily spend cap blocks calls that could go over budget. |
+
+## Lead capture (`src/lib/leads/leads.test.ts`)
+
+The database and email provider are faked, so these run offline.
+
+| Test | What it covers |
+|---|---|
+| cleans the email and treats blank optional fields as missing | Emails are trimmed and lower-cased; empty company, role and spend band aren't stored as "". |
+| rejects a bad email, an unknown spend band and over-long text | Bad input never reaches the database. |
+| links to the report and shows the calculated saving | The email has the right link and savings figure. |
+| saves the lead with server-calculated savings, then sends the email | A savings figure sent by the browser is ignored; the server works it out itself. |
+| keeps the lead and says so when only the email fails | An email outage doesn't lose the lead or tell the user it was sent. |
+| ignores bots that fill the hidden field | Nothing is saved or sent. |
+| rate limits repeated submissions from one IP | The sixth try in 10 minutes is refused. |
