@@ -179,6 +179,7 @@ The answer is then checked again in code with the same zod schema the manual for
 |---|---|
 | No API key, or today's spend cap reached | "The AI helper is switched off / has reached today's budget. You can still fill in the form by hand below." |
 | Timeout (15 s) or API error | "The AI helper didn't answer in time…" plus the same fallback line |
+| Gemini overloaded (503) | Up to 2 quick retries, then the same message as an API error |
 | Not JSON, wrong shape, or every line invalid | A clear message; the manual form is unchanged |
 | Some lines invalid | Valid lines are filled in, with "We skipped N parts we couldn't read reliably" |
 

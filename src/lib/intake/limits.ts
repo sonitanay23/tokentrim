@@ -16,5 +16,8 @@ export const DAILY_SPEND_CAP_USD = 1;
 /** How long we wait for the LLM before falling back to the manual form. */
 export const LLM_TIMEOUT_MS = 15_000;
 
+/** Waits before trying again when the LLM says it's overloaded (503). Two retries at most. */
+export const OVERLOAD_RETRY_DELAYS_MS = [700, 2000];
+
 /** Model used for intake. Cheap and fast: this is extraction, not reasoning. */
 export const INTAKE_MODEL_ID = "gemini-3.1-flash-lite";

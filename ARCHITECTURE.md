@@ -22,7 +22,7 @@ flowchart TD
 ## From plain English to final report
 
 1. The visitor types a description of up to 2,000 characters.
-2. `/api/intake` checks the length, the per-IP rate limit and the daily spend cap, then calls Gemini once with a fixed system prompt and a JSON schema.
+2. `/api/intake` checks the length, the per-IP rate limit and the daily spend cap, then calls Gemini with a fixed system prompt and a JSON schema.
 3. The answer is checked again in our own code with the schema the manual form uses. Invalid lines are dropped and counted, not repaired.
 4. The form fills in, with guessed values marked. Nothing is calculated until the visitor confirms.
 5. The cost engine (`src/lib/engine`) runs in the browser. It's a pure function: workload in, report out, no network. It applies the levers in a fixed order: cheaper model, routing, caching, batch, committed discount. Each works on the cost left by the one before.
@@ -47,7 +47,7 @@ flowchart TD
 | Daily spend | $1, against the $5 allowed | AI helper off until midnight UTC, manual form stays |
 | Time per call | 15 seconds | Falls back to the manual form |
 
-A failed call is counted at its worst-case cost, because we can't see what it really used. There are no retries, so one click is never more than one call.
+A failed call is counted at its worst-case cost, because we can't see what it really used. The only retry is for a 503 ("model overloaded"), at most twice and inside the same 15 seconds. Those calls are turned away before any answer is generated, so they shouldn't add cost.
 
 **The weak spot:** these counters are in server memory. Each running instance has its own, and they reset on a redeploy, so with more than five busy instances the total could pass $5. A budget limit on the Google Cloud project is the real backstop.
 

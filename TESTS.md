@@ -44,6 +44,13 @@ CI runs the same command, plus lint and type-check, on every push to `main` (`.g
 | fails with the model's note when nothing usable came back | An empty answer shows the model's explanation instead of an empty form. |
 | rejects an answer with the wrong shape | JSON with the wrong top-level keys is rejected. |
 
+## LLM call (`src/lib/intake/gemini.test.ts`)
+
+| Test | What it covers |
+|---|---|
+| retries when Gemini is overloaded, then succeeds | Two 503s followed by an answer still fills in the form. |
+| gives up after two retries, and never retries other errors | Three calls at most on 503, and exactly one on a 400. |
+
 ## Share links (`src/lib/share.test.ts`)
 
 | Test | What it covers |
