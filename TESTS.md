@@ -78,3 +78,10 @@ The database and email provider are faked, so these run offline.
 | keeps the lead and says so when only the email fails | An email outage doesn't lose the lead or tell the user it was sent. |
 | ignores bots that fill the hidden field | Nothing is saved or sent. |
 | rate limits repeated submissions from one IP | The sixth try in 10 minutes is refused. |
+
+## Secrets (`src/lib/secrets.test.ts`)
+
+| Test | What it covers |
+|---|---|
+| removes line breaks and spaces picked up when pasting a key | A key pasted with a line break still works; a blank one counts as missing. |
+| hides keys in error messages before they are logged | An error that quotes the key is cleaned before it reaches the server log. |

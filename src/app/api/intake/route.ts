@@ -11,6 +11,7 @@ import {
   RATE_LIMIT,
 } from "@/lib/intake/limits";
 import { parseIntakeResponse } from "@/lib/intake/parse";
+import { readSecret, safeErrorMessage } from "@/lib/secrets";
 
 const limiter = new RateLimiter(RATE_LIMIT.requests, RATE_LIMIT.windowMs);
 const spendCap = new DailySpendCap(DAILY_SPEND_CAP_USD);
@@ -43,7 +44,7 @@ export async function POST(req: Request) {
 
   if (!limiter.allow(clientIp(req))) return fail(429, "Too many requests from you in the last few minutes.");
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = readSecret("GEMINI_API_KEY");
   if (!apiKey) return fail(503, "The AI helper is switched off right now.");
   if (!spendCap.canSpend(WORST_CASE_USD)) return fail(503, "The AI helper has reached today's budget.");
 
@@ -53,7 +54,7 @@ export async function POST(req: Request) {
   } catch (err) {
     spendCap.record(WORST_CASE_USD); // we can't see usage on a failed call, so assume the worst
     const timedOut = err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError");
-    console.error("[intake] LLM call failed:", err instanceof Error ? err.message : err);
+    console.error("[intake] LLM call failed:", safeErrorMessage(err, [apiKey]));
     return fail(502, timedOut ? "The AI helper didn't answer in time." : "The AI helper ran into a problem.");
   }
   spendCap.record(costOf(reply.inputTokens, reply.outputTokens));

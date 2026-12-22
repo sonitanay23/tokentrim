@@ -6,6 +6,7 @@ import { buildLeadEmail, sendEmail } from "@/lib/leads/email";
 import { DAILY_EMAIL_CAP, LEAD_RATE_LIMIT, MAX_LEAD_BODY_CHARS } from "@/lib/leads/limits";
 import { leadSchema } from "@/lib/leads/schema";
 import { saveLead } from "@/lib/leads/store";
+import { readSecret, safeErrorMessage } from "@/lib/secrets";
 import { decodeReport } from "@/lib/share";
 import { SITE_URL } from "@/lib/site";
 
@@ -13,7 +14,6 @@ const limiter = new RateLimiter(LEAD_RATE_LIMIT.requests, LEAD_RATE_LIMIT.window
 const emailCap = new RateLimiter(DAILY_EMAIL_CAP, 24 * 60 * 60 * 1000);
 
 const fail = (status: number, error: string) => NextResponse.json({ error }, { status });
-const message = (err: unknown) => (err instanceof Error ? err.message : err);
 
 export async function POST(req: Request) {
   if (!limiter.allow(clientIp(req))) {
@@ -44,25 +44,28 @@ export async function POST(req: Request) {
   if (!lines) return fail(400, "We couldn't read that report. Please recalculate and try again.");
   const report = analyseWorkload(lines);
 
-  const { SUPABASE_URL, SUPABASE_SECRET_KEY, RESEND_API_KEY, EMAIL_FROM } = process.env;
-  if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) {
+  const supabaseUrl = process.env.SUPABASE_URL?.trim();
+  const supabaseKey = readSecret("SUPABASE_SECRET_KEY");
+  const resendKey = readSecret("RESEND_API_KEY");
+  const emailFrom = process.env.EMAIL_FROM?.trim();
+  if (!supabaseUrl || !supabaseKey) {
     return fail(503, "Saving is switched off right now. You can still use the share link.");
   }
   try {
-    await saveLead(lead, report, SUPABASE_URL, SUPABASE_SECRET_KEY);
+    await saveLead(lead, report, supabaseUrl, supabaseKey);
   } catch (err) {
-    console.error("[lead] save failed:", message(err));
+    console.error("[lead] save failed:", safeErrorMessage(err, [supabaseKey]));
     return fail(502, "We couldn't save that. Please try again, or use the share link.");
   }
 
   // The lead is safe now, so an email problem is reported to the user but isn't a failure.
   let emailed = false;
-  if (RESEND_API_KEY && EMAIL_FROM && emailCap.allow("all")) {
+  if (resendKey && emailFrom && emailCap.allow("all")) {
     try {
-      await sendEmail(lead.email, EMAIL_FROM, buildLeadEmail(lead, report, `${SITE_URL}/r/${lead.token}`), RESEND_API_KEY);
+      await sendEmail(lead.email, emailFrom, buildLeadEmail(lead, report, `${SITE_URL}/r/${lead.token}`), resendKey);
       emailed = true;
     } catch (err) {
-      console.error("[lead] email failed:", message(err));
+      console.error("[lead] email failed:", safeErrorMessage(err, [resendKey]));
     }
   }
   return NextResponse.json({ ok: true, emailed });
