@@ -34,14 +34,17 @@ Allowed model ids:
 - gpt-6.1-terra: GPT-6.1 Terra (openai, mid)
 - gpt-6-luna: GPT-6 Luna (openai, small)
 - claude-fable-5-2: Claude Fable 5.2 (anthropic, flagship)
-- claude-opus-5-5: Claude Opus 5.5 (anthropic, flagship)
-- claude-sonnet-5-5: Claude Sonnet 5.5 (anthropic, mid)
+- claude-opus-5-6: Claude Opus 5.6 (anthropic, flagship)
+- claude-sonnet-5-6: Claude Sonnet 5.6 (anthropic, mid)
 - claude-haiku-5-5: Claude Haiku 5.5 (anthropic, small)
-- gemini-3.1-pro-preview: Gemini 3.1 Pro (preview) (google, flagship)
-- gemini-3.5-flash: Gemini 3.5 Flash (google, mid)
+- gemini-4-carbon: Gemini 4 Carbon (google, flagship)
+- gemini-4-neon: Gemini 4 Neon (google, mid)
+- gemini-4-hydrogen: Gemini 4 Hydrogen (google, mid)
+- gemini-3.5-flash-lite: Gemini 3.5 Flash-Lite (google, small)
 - gemini-3.1-flash-lite: Gemini 3.1 Flash-Lite (google, small)
 - mistral-large-4: Mistral Large 4 (mistral, flagship)
-- mistral-small-4: Mistral Small 4 (mistral, mid)
+- mistral-5-flash: Mistral 5 Flash (mistral, mid)
+- mistral-5-nano: Mistral 5 Nano (mistral, small)
 - ministral-3-3b: Ministral 3 (3B) (mistral, small)
 - deepseek-v4-pro: DeepSeek V4 Pro (deepseek, flagship)
 - deepseek-flash: DeepSeek V4.1 Flash (deepseek, small)
@@ -72,14 +75,17 @@ Allowed model ids:
               "gpt-6.1-terra",
               "gpt-6-luna",
               "claude-fable-5-2",
-              "claude-opus-5-5",
-              "claude-sonnet-5-5",
+              "claude-opus-5-6",
+              "claude-sonnet-5-6",
               "claude-haiku-5-5",
-              "gemini-3.1-pro-preview",
-              "gemini-3.5-flash",
+              "gemini-4-carbon",
+              "gemini-4-neon",
+              "gemini-4-hydrogen",
+              "gemini-3.5-flash-lite",
               "gemini-3.1-flash-lite",
               "mistral-large-4",
-              "mistral-small-4",
+              "mistral-5-flash",
+              "mistral-5-nano",
               "ministral-3-3b",
               "deepseek-v4-pro",
               "deepseek-flash",

@@ -32,7 +32,7 @@ describe("pricing table", () => {
   });
 
   it("looks models up by id", () => {
-    expect(getModel("claude-sonnet-5-5")?.provider).toBe("anthropic");
+    expect(getModel("claude-sonnet-5-6")?.provider).toBe("anthropic");
     expect(getModel("not-a-model")).toBeUndefined();
   });
 });

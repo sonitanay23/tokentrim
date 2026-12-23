@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Estimator } from "@/components/Estimator";
+import { MODELS } from "@/lib/pricing/models";
 
 const STEPS = [
   { n: "1", title: "Describe your stack", body: "Pick your models and volumes, or just describe them in plain English and let us fill in the form." },
@@ -24,7 +25,7 @@ export default function Home() {
           <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-violet-600/25 blur-3xl" />
           <div className="relative mx-auto max-w-4xl px-4 pb-16 pt-12 text-center sm:px-6 sm:pt-20">
             <p className="inline-block rounded-full border border-zinc-700 px-3 py-1 text-sm text-zinc-300">
-              Free LLM cost check · no sign-up
+              LLM cost check in two minutes
             </p>
             <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-7xl">
               Your LLM bill is too big.
@@ -34,7 +35,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-zinc-300">
-              Most teams send every request to a frontier model and never use caching or batch pricing. Shrinkray shows you the cheaper models that still do the job, and exactly what you&apos;d save.
+              See which cheaper models still do the job, which discounts you&apos;re missing, and exactly what you&apos;d save. Free, no sign-up.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <a href="#calculator" className="rounded-xl bg-cyan-400 px-6 py-3 text-lg font-bold text-zinc-950 hover:bg-cyan-300">
@@ -44,7 +45,7 @@ export default function Home() {
                 See how it works
               </a>
             </div>
-            <p className="mt-4 text-sm text-zinc-400">Prices from official provider pages · 18 models · 6 providers</p>
+            <p className="mt-4 text-sm text-zinc-400">Prices from official provider pages · {MODELS.length} models · {new Set(MODELS.map((m) => m.provider)).size} providers</p>
           </div>
         </section>
 
@@ -67,7 +68,7 @@ export default function Home() {
       </main>
 
       <footer className="mx-auto w-full max-w-7xl border-t border-zinc-800 px-4 py-8 text-sm text-zinc-400 sm:px-6">
-        Shrinkray · prices from each provider&apos;s official pricing page, checked December 2026. Estimates, not quotes.
+        Shrinkray · prices from each provider&apos;s official pricing page, last checked 23 December 2026. Estimates, not quotes.
       </footer>
     </>
   );

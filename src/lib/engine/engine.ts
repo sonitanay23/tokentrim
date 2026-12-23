@@ -63,11 +63,17 @@ function mustGetModel(id: string): ModelPrice {
   return m;
 }
 
-/** Models that meet the quality need for this task, cheapest first by list cost. */
+/**
+ * Models that meet the quality need for this task, cheapest first by list cost.
+ * On a tie, the user's current provider wins, because switching inside it is less work.
+ */
 export function eligibleModels(line: WorkloadLine): ModelOption[] {
+  const provider = getModel(line.modelId)?.provider;
+  const isOther = (o: ModelOption) => Number(getModel(o.modelId)?.provider !== provider);
+  const sameProviderFirst = (a: ModelOption, b: ModelOption) => isOther(a) - isOther(b);
   return MODELS.filter((m) => meetsQuality(m.id, line.task, line.quality))
     .map((m) => ({ modelId: m.id, tier: tierFor(m.id, line.task) as Tier, monthlyListCost: listCost(m, line) }))
-    .sort((a, b) => a.monthlyListCost - b.monthlyListCost);
+    .sort((a, b) => a.monthlyListCost - b.monthlyListCost || sameProviderFirst(a, b));
 }
 
 /**

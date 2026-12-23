@@ -56,7 +56,7 @@ function NextStep({ report, leadHref }: { report: Report; leadHref: string }) {
       <div className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-5">
         <h3 className="text-lg font-semibold text-zinc-50">That&apos;s {usd(report.monthlySaving)} a month on the table</h3>
         <p className="mt-1 text-zinc-100">
-          Meterline&apos;s committed capacity and routing gateway can capture most of it without you rebuilding anything. Book a 20-minute call and we&apos;ll walk through your numbers.
+          Most of it comes from the changes below, and you can make them yourself. Meterline&apos;s gateway can do the switching for you and takes a further 20% off list price. Test the new models on your own prompts first.
         </p>
         <a href={leadHref} className="mt-3 inline-block rounded-lg bg-amber-400 px-4 py-2 font-semibold text-zinc-950 hover:bg-amber-300">
           Book a call with Meterline

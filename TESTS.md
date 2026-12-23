@@ -15,6 +15,8 @@ CI runs the same command, plus lint and type-check, on every push to `main` (`.g
 |---|---|
 | computes current monthly cost from per-token list prices | Base cost math: requests x (input tokens x input price + output tokens x output price), checked against a hand-worked $7.00. |
 | only recommends models that meet the quality need | "Must stay frontier" only gets tier-1 models; "cheapest that works" gets the cheapest eligible option. |
+| breaks a price tie in favour of the current provider | When two models cost the same, the user stays with the provider they already have. |
+| rates every priced model and rejects weak models for agent work | No model in the price table is missing from the tiers, and low scorers are never offered for agents. |
 | never recommends a model that costs more than the current one | If the current model is cheaper than every suitable alternative, the user stays put instead of being upsold. |
 | does not double count: caching is priced on the new model and savings add up exactly | Caching savings are computed on the recommended model, not the one being replaced, and the per-lever savings add up exactly to current minus optimised cost. |
 | applies the batch discount only to the share of traffic that can wait | 40% batchable traffic at 50% off gives exactly a 20% saving on a hand-worked example. |

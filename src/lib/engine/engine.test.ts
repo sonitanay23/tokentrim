@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getModel } from "../pricing/models";
+import { MODELS, getModel } from "../pricing/models";
 import { COMMITTED_DISCOUNT } from "./assumptions";
 import { analyseLine, analyseWorkload, listCost, sliceCost } from "./engine";
 import { tierFor } from "./tiers";
@@ -7,7 +7,7 @@ import type { WorkloadLine } from "./types";
 
 const line = (over: Partial<WorkloadLine>): WorkloadLine => ({
   id: "l1",
-  modelId: "claude-sonnet-5-5",
+  modelId: "claude-sonnet-5-6",
   requestsPerMonth: 1000,
   inputTokens: 1000,
   outputTokens: 500,
@@ -27,7 +27,7 @@ const model = (id: string) => {
 describe("cost engine", () => {
   it("computes current monthly cost from per-token list prices", () => {
     // 1,000 requests x (1,000 in x $2/M + 500 out x $10/M) = $7.00
-    expect(listCost(model("claude-sonnet-5-5"), line({}))).toBeCloseTo(7, 6);
+    expect(listCost(model("claude-sonnet-5-6"), line({}))).toBeCloseTo(7, 6);
   });
 
   it("only recommends models that meet the quality need", () => {
@@ -40,6 +40,20 @@ describe("cost engine", () => {
     }
   });
 
+  it("breaks a price tie in favour of the current provider", () => {
+    // GPT-6 Luna and Claude Haiku 5.5 have identical prices.
+    const from = (modelId: string) =>
+      analyseLine(line({ modelId, task: "classification", outputTokens: 10 })).recommendedModelId;
+    expect(from("claude-opus-5-6")).toBe("claude-haiku-5-5");
+    expect(from("gpt-6.3-astra")).toBe("gpt-6-luna");
+  });
+
+  it("rates every priced model and rejects weak models for agent work", () => {
+    for (const m of MODELS) expect(tierFor(m.id, "classification"), m.id).not.toBeNull();
+    expect(tierFor("groq-gpt-oss-20b", "agentic")).toBeNull();
+    expect(tierFor("gpt-6.3-astra", "agentic")).toBe(1);
+  });
+
   it("never recommends a model that costs more than the current one", () => {
     // Ministral 3B isn't rated for agentic work, but every model that is costs more.
     // We keep the user where they are rather than upsell them.
@@ -50,7 +64,7 @@ describe("cost engine", () => {
 
   it("does not double count: caching is priced on the new model and savings add up exactly", () => {
     const l = line({
-      modelId: "claude-opus-5-5",
+      modelId: "claude-opus-5-6",
       task: "classification", // no routing, so downgrade + caching are isolated
       requestsPerMonth: 200_000,
       cachedPrefixShare: 0.6,
@@ -112,7 +126,7 @@ describe("cost engine", () => {
   it("totals the report across lines and annualises the saving", () => {
     const report = analyseWorkload([
       line({ id: "a", modelId: "gpt-6.3-astra", requestsPerMonth: 40_000, cachedPrefixShare: 0.7 }),
-      line({ id: "b", modelId: "claude-opus-5-5", task: "classification", requestsPerMonth: 200_000, batchableShare: 1 }),
+      line({ id: "b", modelId: "claude-opus-5-6", task: "classification", requestsPerMonth: 200_000, batchableShare: 1 }),
     ]);
     const lever = Object.values(report.byLever).reduce((s, v) => s + v, 0);
     expect(lever).toBeCloseTo(report.monthlySaving, 6);

@@ -13,7 +13,7 @@ import { ShareButton } from "./ShareButton";
 
 const blankLine = (): WorkloadLine => ({
   id: newLineId(),
-  modelId: "claude-sonnet-5-5",
+  modelId: "claude-sonnet-5-6",
   requestsPerMonth: 10_000,
   inputTokens: 1000,
   outputTokens: 300,
