@@ -6,7 +6,13 @@ Shrinkray is a free tool that shows engineers and founders how much of their LLM
 
 ## Screenshots and demo
 
-_Added on Day 6._
+**Demo video:** _link coming before submission_
+
+![Landing page](docs/screenshots/1-landing.png)
+
+![Savings report](docs/screenshots/2-report.png)
+
+![Shared report on a phone](docs/screenshots/3-shared-mobile.png)
 
 ## Quick start
 
@@ -49,4 +55,4 @@ Checks (the same ones CI runs): `npm run lint`, `npm run typecheck`, `npm test`.
 
 ## More
 
-[ARCHITECTURE.md](ARCHITECTURE.md) · [MODEL_TIERS.md](MODEL_TIERS.md) · [PRICING_SOURCES.md](PRICING_SOURCES.md) · [PROMPTS.md](PROMPTS.md) · [TESTS.md](TESTS.md) · [BUILD_LOG.md](BUILD_LOG.md)
+[ARCHITECTURE.md](ARCHITECTURE.md) · [GTM.md](GTM.md) · [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md) · [METRICS.md](METRICS.md) · [LANDING_COPY.md](LANDING_COPY.md) · [RETRO.md](RETRO.md) · [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) · [MODEL_TIERS.md](MODEL_TIERS.md) · [PRICING_SOURCES.md](PRICING_SOURCES.md) · [PROMPTS.md](PROMPTS.md) · [TESTS.md](TESTS.md) · [BUILD_LOG.md](BUILD_LOG.md)
