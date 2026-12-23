@@ -38,7 +38,7 @@ MODEL_TIERS.md.
 
 ## Day 6 — 2026-12-23
 **Hours worked:** 4
-**Shipped today:** Rechecked every model price on the live provider pages and corrected the table, which now has 21 models. Rebuilt the quality tiers from published benchmark scores with fixed cut-offs. Price ties now go to the user's current provider. GTM.md, UNIT_ECONOMICS.md, METRICS.md, LANDING_COPY.md, and 2 new tests (37 total).
+**Shipped today:** Rechecked every model price on the live provider pages and corrected the table, which now has 21 models. Rebuilt the quality tiers from published benchmark scores with fixed cut-offs. Price ties now go to the user's current provider. GTM.md, UNIT_ECONOMICS.md, METRICS.md, LANDING_COPY.md, and 2 new tests (37 total). Verified my domain with Resend, so the report email now arrives. RETRO.md, screenshots and a one-minute demo video.
 **Learned:** Placing models by how their makers describe them doesn't hold up. DeepSeek V4.1 Flash was marked "not suitable" for agents and scores 76 on an agent benchmark, while two models I'd put level with Claude Sonnet score far below it. A published score with a written cut-off is easier to defend, and easier for someone else to argue with.
 **Stuck on:** My Day 1 prices were already out of date when I wrote them. The table had Google's previous lineup, and no fee for OpenAI cache writes. I only found it because I opened the live pages again before submitting. Claude Opus 5.6 and Sonnet 5.6 are also so new that they aren't ranked yet, so I used the 5.5 scores and said so.
 **Tomorrow:** Submit. After that I'd build the live spot-check, so people can compare both models on their own prompt before they switch.

@@ -6,7 +6,7 @@ Shrinkray is a free tool that shows engineers and founders how much of their LLM
 
 ## Screenshots and demo
 
-**Demo video:** _link coming before submission_
+**Demo video (1 minute, silent with captions):** https://github.com/sonitanay23/tokentrim/blob/main/docs/shrinkray-demo.mp4
 
 ![Landing page](docs/screenshots/1-landing.png)
 
